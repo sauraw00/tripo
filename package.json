@@ -1,0 +1,14 @@
+{
+  "name": "tempo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GenZ Tour & Travel platform monorepo",
+  "scripts": {
+    "install:all": "npm install --prefix tempo-backend && npm install --prefix tempo-admin && npm install --prefix tempo-frontEnd",
+    "build": "npm run build:public && npm run build:admin",
+    "build:public": "VITE_API_URL=/api/v1 npm run build --prefix tempo-frontEnd",
+    "build:admin": "VITE_API_URL=/api/v1 VITE_BASE_PATH=/admin/ npm run build --prefix tempo-admin",
+    "seed:all": "npm run seed --prefix tempo-backend && npm run seed:settings --prefix tempo-backend && npm run seed:tour --prefix tempo-backend && npm run seed:categories --prefix tempo-backend && npm run seed:content --prefix tempo-backend",
+    "start": "npm start --prefix tempo-backend"
+  }
+}
